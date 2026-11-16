@@ -1,0 +1,22 @@
+// Generated from Hassan's uploaded files: natural size and available WebP widths per image.
+export const mediaSizes: Record<string, { w: number; h: number; widths: number[] }> = {
+  "ua-asphalt-key-visual": { w: 852, h: 1280, widths: [852] },
+  "ua-rhythm-key-visual": { w: 896, h: 1200, widths: [896] },
+  "ua-overpass-billboard": { w: 1920, h: 1072, widths: [800, 1600] },
+  "ua-street-lightbox": { w: 1920, h: 1072, widths: [800, 1600] },
+  "ua-highway-billboards": { w: 1920, h: 1072, widths: [800, 1600] },
+  "roots-wall-mockup": { w: 1672, h: 941, widths: [800, 1600] },
+  "roots-campaign-cover": { w: 1280, h: 731, widths: [800, 1280] },
+  "roots-music-poster": { w: 1024, h: 1280, widths: [800, 1024] },
+  "roots-pottery-poster": { w: 1024, h: 1280, widths: [800, 1024] },
+  "roots-lantern-poster": { w: 1024, h: 1280, widths: [800, 1024] },
+  "roots-concept-mark": { w: 1713, h: 918, widths: [800, 1600] },
+  "roots-identity-palette": { w: 1280, h: 937, widths: [800, 1280] },
+  "roots-instagram-mockup": { w: 1672, h: 941, widths: [800, 1600] },
+  "absence-chair-poster": { w: 1434, h: 1920, widths: [800, 1434] },
+  "absence-door-poster": { w: 1434, h: 1920, widths: [800, 1434] },
+  "absence-tea-poster": { w: 1434, h: 1920, widths: [800, 1434] },
+  "absence-threshold-detail": { w: 845, h: 576, widths: [845] },
+  "absence-tea-detail": { w: 935, h: 846, widths: [935] },
+  "absence-title-detail": { w: 539, h: 355, widths: [539] },
+};

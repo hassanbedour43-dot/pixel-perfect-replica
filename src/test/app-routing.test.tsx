@@ -6,12 +6,27 @@ import { routeTree } from "@/routeTree.gen";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
+const router = () => createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
 describe("App routing", () => {
   it("matches a page for / instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router().matchRoutes("/").at(-1)?.routeId).not.toBe(rootRouteId);
+  });
 
-    const matches = router.matchRoutes("/");
+  const pages: Array<[string, string]> = [];
+  for (const lang of ["ar", "en"]) {
+    pages.push([`/${lang}`, "/$lang/"]);
+    pages.push([`/${lang}/about`, "/$lang/about"]);
+    for (const slug of ["cairo-urban-attack", "roots-of-egypt", "some-absence"]) {
+      pages.push([`/${lang}/${slug}`, "/$lang/$project"]);
+    }
+  }
 
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  it("has exactly the 10 agreed addresses", () => {
+    expect(pages).toHaveLength(10);
+  });
+
+  it.each(pages)("%s opens its page", (path, routeId) => {
+    expect(router().matchRoutes(path).at(-1)?.routeId).toBe(routeId);
   });
 });
