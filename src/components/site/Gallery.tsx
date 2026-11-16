@@ -1,6 +1,6 @@
 import { altFor, type Lang, type Project } from "@/content/site";
 import { MotionVideo } from "./MotionVideo";
-import { Picture, ratioOf } from "./Picture";
+import { Picture, naturalWidth, ratioOf } from "./Picture";
 
 /** Rows sit side by side at matching heights (no cropping); phones stack them. */
 export function Gallery({ project, lang }: { project: Project; lang: Lang }) {
@@ -18,7 +18,12 @@ export function Gallery({ project, lang }: { project: Project; lang: Lang }) {
         return (
           <div key={row.images.join()} className="flex flex-col gap-4 sm:flex-row md:gap-6">
             {row.images.map((name) => (
-              <div key={name} className="min-w-0" style={{ flex: `${ratioOf(name)} 1 0%` }}>
+              <div
+                key={name}
+                className="mx-auto w-full min-w-0"
+                // A lone image never stretches past its real size, so small files stay sharp.
+                style={n === 1 ? { maxWidth: naturalWidth(name) } : { flex: `${ratioOf(name)} 1 0%` }}
+              >
                 <Picture
                   name={name}
                   alt={altFor(project, name, lang)}

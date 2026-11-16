@@ -24,6 +24,8 @@ export const mediaUrl = (name: string, width?: number) => {
   return urlFor(`${name}-${w}.webp`);
 };
 
+export const naturalWidth = (name: string) => sizeOf(name).w;
+
 export const ratioOf = (name: string) => {
   const size = sizeOf(name);
   return size.w / size.h;
