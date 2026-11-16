@@ -25,7 +25,10 @@ function Home() {
         <h1 className="font-display max-w-5xl text-4xl font-semibold leading-[1.2] text-balance md:text-6xl lg:text-7xl">
           {t.introLead}
         </h1>
-        <p className="mt-8 text-lg text-primary md:text-xl">{t.introAvailability}</p>
+        <p className="mt-8 max-w-3xl text-xl leading-[1.7] text-foreground/85 md:text-2xl md:leading-[1.7]">
+          {t.introSub}
+        </p>
+        <p className="mt-6 text-lg text-primary md:text-xl">{t.introAvailability}</p>
       </section>
 
       <section id="work" className="scroll-mt-24 border-t border-border pt-12 md:pt-16">

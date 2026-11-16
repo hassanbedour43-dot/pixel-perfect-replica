@@ -20,7 +20,9 @@ export const UI = {
     behance: "شوف شغلي على Behance",
     instagram: "انستجرام",
     linkedin: "LinkedIn",
-    introLead: "حسن بدور — بحوّل الثقافة المصرية للغة بصرية معاصرة.",
+    introLead: "حسن بدور — مصمم جرافيك",
+    introSub:
+      "أصمّم حملات بصرية، تصاميم إعلانية، وفيديوهات مدعومة بالـ AI تروي قصة كل علامة تجارية.",
     introAvailability: "متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.",
     workHeading: "المشاريع",
     contactHeading: "تواصل معايا",
@@ -30,7 +32,7 @@ export const UI = {
       "مشروع افتراضي لأغراض البورتفوليو فقط. غير تابع لشركة Under Armour ولا مكلّف منها ولا معتمد منها. اسم Under Armour وشعارها علامات تجارية لأصحابها.",
     nextProject: "المشروع التالي",
     about:
-      "أنا حسن بدور، طالب جرافيك في كلية الفنون التطبيقية (قسم الميديا آرتس والإعلان)، هتخرج آخر 2027. درست أساسيات التصميم: نظرية الألوان، التايبوجرافي، التكوين، وأسس التصميم، وبوجّه بيها قراراتي البصرية. بتعلم من 2019 وبشتغل بجدية من 2024. بعمل حملات بصرية بتحوّل الثقافة المصرية للغة بصرية معاصرة، وبستخدم الـAI كأداة بوجّهها بأسس التصميم وأعالج نتيجتها في Adobe. متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.",
+      "أنا حسن بدور، مصمم جرافيك وطالب في كلية الفنون التطبيقية (قسم الميديا آرتس والإعلان)، هتخرج آخر 2027. درست أساسيات التصميم: نظرية الألوان، التايبوجرافي، التكوين، وأسس التصميم، وبوجّه بيها قراراتي البصرية. بتعلم من 2019 وبشتغل بجدية من 2024. بعمل حملات بصرية، تصاميم إعلانية، وفيديوهات باستخدام أدوات الـAI، وبوجّه الأدوات دي بأسس التصميم وأعالج نتيجتها في Adobe. متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.",
     notFound: "الصفحة مش موجودة",
     backHome: "رجوع للرئيسية",
     homeTitle: "حسن بدور | بورتفوليو جرافيك ديزاين",
@@ -49,8 +51,10 @@ export const UI = {
     behance: "View my work on Behance",
     instagram: "Instagram",
     linkedin: "LinkedIn",
-    introLead: "Hassan Bdour — translating Egyptian culture into a contemporary visual language.",
-    introAvailability: "Open to full-time roles and freelance projects.",
+    introLead: "Hassan Bdour — Graphic Designer",
+    introSub:
+      "Crafting visual campaigns, advertising designs, and AI-powered videos that bring brand stories to life.",
+    introAvailability: "Available for full-time roles & freelance projects.",
     workHeading: "Selected work",
     contactHeading: "Get in touch",
     execution:
@@ -59,7 +63,7 @@ export const UI = {
       "A speculative concept created for portfolio purposes only. Not affiliated with, commissioned by, or endorsed by Under Armour. Under Armour and its logo are trademarks of their respective owners.",
     nextProject: "Next project",
     about:
-      "I'm Hassan Bdour, a graphic design student at the Faculty of Applied Arts (Media Arts & Advertising), graduating at the end of 2027. I've studied the fundamentals of design: color theory, typography, composition and design principles, and they guide my visual decisions. I've been learning design since 2019 and working seriously since 2024. I build visual campaigns that translate Egyptian culture into a contemporary visual language, using AI as a tool I direct with those principles and refine in Adobe software. Open to full-time roles and freelance projects.",
+      "I’m Hassan Bdour, a Graphic Designer and senior student at the Faculty of Applied Arts (Media Arts & Advertising Department), graduating in late 2027. Grounded in design fundamentals—color theory, typography, composition, and visual hierarchy—I’ve been learning since 2019 and working professionally since 2024. I create visual campaigns, advertising designs, and AI-generated videos, directing AI tools with core design principles and refining the final output in Adobe Creative Suite. Available for full-time roles or freelance projects.",
     notFound: "Page not found",
     backHome: "Back to home",
     homeTitle: "Hassan Bdour | Graphic Design Portfolio",

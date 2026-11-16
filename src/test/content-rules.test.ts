@@ -35,6 +35,21 @@ describe("Hassan's content rules", () => {
     expect(UI.en.langSwitch).toBe("عربي");
   });
 
+  it("shows Hassan's hero and about wording verbatim in both languages", () => {
+    expect(UI.ar.introLead).toBe("حسن بدور — مصمم جرافيك");
+    expect(UI.ar.introSub).toBe(
+      "أصمّم حملات بصرية، تصاميم إعلانية، وفيديوهات مدعومة بالـ AI تروي قصة كل علامة تجارية.",
+    );
+    expect(UI.ar.introAvailability).toBe("متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.");
+    expect(UI.en.introLead).toBe("Hassan Bdour — Graphic Designer");
+    expect(UI.en.introSub).toBe(
+      "Crafting visual campaigns, advertising designs, and AI-powered videos that bring brand stories to life.",
+    );
+    expect(UI.en.introAvailability).toBe("Available for full-time roles & freelance projects.");
+    expect(UI.ar.about).toContain("مصمم جرافيك وطالب في كلية الفنون التطبيقية");
+    expect(UI.en.about).toContain("a Graphic Designer and senior student at the Faculty of Applied Arts");
+  });
+
   it("next project after the last one goes back to the first", () => {
     expect(nextProject("some-absence").slug).toBe("cairo-urban-attack");
   });
