@@ -1,16 +1,6 @@
 import { mediaSizes } from "@/content/media-sizes";
 
-type Pointer = { url: string };
-const pointers = import.meta.glob<Pointer>("../../assets/media/*.asset.json", {
-  eager: true,
-  import: "default",
-});
-
-const urlFor = (file: string) => {
-  const hit = Object.entries(pointers).find(([path]) => path.endsWith(`/${file}.asset.json`));
-  if (!hit) throw new Error(`Missing media pointer: ${file}`);
-  return hit[1].url;
-};
+const urlFor = (file: string) => `/media/${file}`;
 
 const sizeOf = (name: string) => {
   const size = mediaSizes[name];

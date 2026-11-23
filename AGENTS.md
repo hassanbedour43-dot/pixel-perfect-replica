@@ -32,5 +32,5 @@ use the editor.
 ## Project rules
 - All visible copy lives in `src/content/site.ts` (AR + EN, owner's verbatim text); components never hold literal copy. Why: the owner forbids invented or edited text.
 - Pages live under `src/routes/$lang.*` (`ar` RTL, `en` LTR); `/` redirects to `/ar`. Layout uses logical properties (`ms/me`, `start/end`, `rtl:`) so it mirrors with `dir`. Why: both languages must mirror, not just swap text.
-- Images ship as pre-sized WebP variants uploaded with lovable-assets (`src/assets/media`), with sizes recorded in `src/content/media-sizes.ts`; `<Picture>` builds srcset from them. Why: fast mobile loading without a runtime image service.
+- Images ship as pre-sized WebP variants in `public/media` (site is self-hosted, CDN paths 404), with sizes recorded in `src/content/media-sizes.ts`; `<Picture>` builds srcset from them. Why: fast mobile loading without a runtime image service.
 - Videos ship as a light phone copy and a sharper desktop copy, plus a still poster; the file only loads when it nears the viewport. Why: heavy media must not slow the site.

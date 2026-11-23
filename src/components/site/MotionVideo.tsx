@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
-import small from "@/assets/videos/ua-motion-540.mp4.asset.json";
-import large from "@/assets/videos/ua-motion-1080.mp4.asset.json";
+
+
 import { UI, type Lang } from "@/content/site";
-import poster from "@/assets/media/ua-motion-poster.webp.asset.json";
+
 
 /**
  * Muted, looping motion piece. Nothing but the still poster downloads until the
@@ -26,7 +26,7 @@ export function MotionVideo({ lang }: { lang: Lang }) {
             const conn = (navigator as Navigator & { connection?: { saveData?: boolean } })
               .connection;
             const light = window.matchMedia("(max-width: 767px)").matches || !!conn?.saveData;
-            setSrc(light ? small.url : large.url);
+            setSrc(light ? "/media/ua-motion-540.mp4" : "/media/ua-motion-1080.mp4");
           } else {
             el.play().catch(() => {});
           }
@@ -53,7 +53,7 @@ export function MotionVideo({ lang }: { lang: Lang }) {
       <video
         ref={ref}
         src={src ?? undefined}
-        poster={poster.url}
+        poster={"/media/ua-motion-poster.webp"}
         muted
         loop
         playsInline
