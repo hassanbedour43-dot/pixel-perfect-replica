@@ -4,7 +4,7 @@ import { Arrow } from "@/components/site/Arrow";
 import { ContactSection } from "@/components/site/ContactLinks";
 import { Picture, ratioOf } from "@/components/site/Picture";
 import { pageMeta } from "@/content/meta";
-import { PROJECTS, UI, isLang, type Lang } from "@/content/site";
+import { PROJECTS, UI, altFor, isLang, type Lang } from "@/content/site";
 
 export const Route = createFileRoute("/$lang/")({
   head: ({ params }) => {
@@ -54,7 +54,7 @@ function Home() {
                       <div className="overflow-hidden bg-card">
                         <Picture
                           name={p.cover}
-                          alt={p.coverAlt[lang]}
+                          alt={altFor(p.cover, lang)}
                           priority={i === 0}
                           sizes={
                             portrait

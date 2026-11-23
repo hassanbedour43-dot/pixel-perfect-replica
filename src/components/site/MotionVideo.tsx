@@ -3,13 +3,14 @@ import { Volume2, VolumeX } from "lucide-react";
 
 import small from "@/assets/videos/ua-motion-540.mp4.asset.json";
 import large from "@/assets/videos/ua-motion-1080.mp4.asset.json";
+import { UI, type Lang } from "@/content/site";
 import poster from "@/assets/media/ua-motion-poster.webp.asset.json";
 
 /**
  * Muted, looping motion piece. Nothing but the still poster downloads until the
  * video is about to scroll into view; phones and data-saver get the light file.
  */
-export function MotionVideo() {
+export function MotionVideo({ lang }: { lang: Lang }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [muted, setMuted] = useState(true);
@@ -66,7 +67,8 @@ export function MotionVideo() {
       <button
         type="button"
         onClick={toggleSound}
-        aria-pressed={!muted}
+        aria-label={muted ? UI[lang].soundOn : UI[lang].soundOff}
+        title={muted ? UI[lang].soundOn : UI[lang].soundOff}
         className="absolute bottom-4 end-4 grid size-11 place-items-center rounded-full bg-background/70 text-foreground backdrop-blur transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         {muted ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}

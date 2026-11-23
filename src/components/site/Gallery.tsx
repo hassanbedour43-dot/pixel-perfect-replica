@@ -10,7 +10,7 @@ export function Gallery({ project, lang }: { project: Project; lang: Lang }) {
         if ("video" in row) {
           return (
             <div key={`video-${i}`} className="py-6 md:py-12">
-              <MotionVideo />
+              <MotionVideo lang={lang} />
             </div>
           );
         }
@@ -26,7 +26,7 @@ export function Gallery({ project, lang }: { project: Project; lang: Lang }) {
               >
                 <Picture
                   name={name}
-                  alt={altFor(project, name, lang)}
+                  alt={altFor(name, lang)}
                   sizes={n === 1 ? "(min-width: 1400px) 1320px, 100vw" : `(min-width: 640px) ${Math.round(100 / n)}vw, 100vw`}
                   className="fade-in block h-auto w-full bg-card"
                 />

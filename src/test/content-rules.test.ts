@@ -54,3 +54,15 @@ describe("Hassan's content rules", () => {
     expect(nextProject("some-absence").slug).toBe("cairo-urban-attack");
   });
 });
+
+import { ALTS } from "@/content/site";
+describe("image descriptions", () => {
+  it("uses the singular English project name everywhere", () => {
+    expect(JSON.stringify(ALTS)).not.toContain("Some Absences");
+  });
+  it("describes every gallery image in both languages", () => {
+    for (const p of PROJECTS)
+      for (const row of p.gallery)
+        if ("images" in row) for (const n of row.images) expect(ALTS[n]?.ar && ALTS[n]?.en).toBeTruthy();
+  });
+});

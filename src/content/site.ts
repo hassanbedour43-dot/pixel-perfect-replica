@@ -33,6 +33,8 @@ export const UI = {
     nextProject: "المشروع التالي",
     about:
       "أنا حسن بدور، مصمم جرافيك وطالب في كلية الفنون التطبيقية (قسم الميديا آرتس والإعلان)، هتخرج آخر 2027. درست أساسيات التصميم: نظرية الألوان، التايبوجرافي، التكوين، وأسس التصميم، وبوجّه بيها قراراتي البصرية. بتعلم من 2019 وبشتغل بجدية من 2024. بعمل حملات بصرية، تصاميم إعلانية، وفيديوهات باستخدام أدوات الـAI، وبوجّه الأدوات دي بأسس التصميم وأعالج نتيجتها في Adobe. متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.",
+    soundOn: "تشغيل الصوت",
+    soundOff: "كتم الصوت",
     notFound: "الصفحة مش موجودة",
     backHome: "رجوع للرئيسية",
     homeTitle: "حسن بدور | بورتفوليو جرافيك ديزاين",
@@ -40,7 +42,7 @@ export const UI = {
       "حملات بصرية بتحوّل الثقافة المصرية للغة بصرية معاصرة. 3 مشاريع: Cairo Urban Attack وRoots of Egypt وبعض الغياب له شكل.",
     aboutTitle: "عني | حسن بدور",
     aboutDescription:
-      "طالب جرافيك في كلية الفنون التطبيقية، تخرج 2027. متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.",
+      "حسن بدور — مصمم جرافيك متخصّص في الحملات البصرية، التصاميم الإعلانية، وإنتاج الفيديوهات المدعومة بالـ AI. متاح للعمل بدوام كامل أو فريلانس.",
   },
   en: {
     name: "Hassan Bdour",
@@ -64,6 +66,8 @@ export const UI = {
     nextProject: "Next project",
     about:
       "I’m Hassan Bdour, a Graphic Designer and senior student at the Faculty of Applied Arts (Media Arts & Advertising Department), graduating in late 2027. Grounded in design fundamentals—color theory, typography, composition, and visual hierarchy—I’ve been learning since 2019 and working professionally since 2024. I create visual campaigns, advertising designs, and AI-generated videos, directing AI tools with core design principles and refining the final output in Adobe Creative Suite. Available for full-time roles or freelance projects.",
+    soundOn: "Unmute",
+    soundOff: "Mute",
     notFound: "Page not found",
     backHome: "Back to home",
     homeTitle: "Hassan Bdour | Graphic Design Portfolio",
@@ -71,7 +75,7 @@ export const UI = {
       "Visual campaigns translating Egyptian culture into a contemporary visual language. Three projects: Cairo Urban Attack, Roots of Egypt and Some Absence Has a Shape.",
     aboutTitle: "About | Hassan Bdour",
     aboutDescription:
-      "Graphic design student at the Faculty of Applied Arts, graduating 2027. Open to full-time roles and freelance projects.",
+      "Hassan Bdour — Graphic Designer creating visual campaigns, advertising designs, and AI-powered videos refined in Adobe. Available for full-time & freelance roles.",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -84,7 +88,6 @@ export type Project = {
   type: Record<Lang, string>;
   question: Record<Lang, string>;
   cover: string;
-  coverAlt: Record<Lang, string>;
   disclaimer?: boolean;
   gallery: GalleryRow[];
 };
@@ -102,10 +105,6 @@ export const PROJECTS: Project[] = [
       en: "How can a global performance brand feel local? By turning Cairo's courts, overpasses and asphalt into the arena.",
     },
     cover: "ua-asphalt-key-visual",
-    coverAlt: {
-      ar: "بوستر افتراضي لـUnder Armour: لاعب كرة سلة بيعمل دانك في ملعب شعبي بالليل، وعنوان عربي: ع الأسفلت.",
-      en: 'Speculative Under Armour poster: a basketball player mid-dunk on a street court at night, with the Arabic headline "ع الأسفلت".',
-    },
     disclaimer: true,
     gallery: [
       { images: ["ua-asphalt-key-visual", "ua-rhythm-key-visual"] },
@@ -127,10 +126,6 @@ export const PROJECTS: Project[] = [
       en: "How do you make Egyptian heritage feel alive and contemporary rather than museum-like, through music, craft and architecture?",
     },
     cover: "roots-wall-mockup",
-    coverAlt: {
-      ar: "تلات بوسترات لحملة Roots of Egypt عن الموسيقى والحرف والعمارة، بألوان الكريمي والعنابي والنحاسي.",
-      en: "Three Roots of Egypt posters on music, craft and architecture, in cream, burgundy and copper tones.",
-    },
     gallery: [
       { images: ["roots-wall-mockup"] },
       { images: ["roots-music-poster", "roots-pottery-poster", "roots-lantern-poster"] },
@@ -149,10 +144,6 @@ export const PROJECTS: Project[] = [
       en: "How do you show absence, something invisible? Through what it leaves behind: an empty chair, an open door, a glass of tea gone cold.",
     },
     cover: "absence-chair-poster",
-    coverAlt: {
-      ar: "بوستر من سلسلة بعض الغياب له شكل: كرسي خشب فاضي في غرفة قديمة وشعاع ضوء داخل من شباك مشربية.",
-      en: 'A poster from "Some Absence Has a Shape": an empty wooden chair in an old room lit by sunlight through a mashrabiya window.',
-    },
     gallery: [
       { images: ["absence-chair-poster", "absence-door-poster", "absence-tea-poster"] },
       { images: ["absence-threshold-detail", "absence-tea-detail"] },
@@ -168,6 +159,27 @@ export const nextProject = (slug: string): Project => {
   return PROJECTS[(i + 1) % PROJECTS.length] ?? PROJECTS[0]!;
 };
 
-/** Alt text exists only for the covers Hassan described; other images stay unlabeled until he sends text. */
-export const altFor = (project: Project, image: string, lang: Lang) =>
-  image === project.cover ? project.coverAlt[lang] : "";
+/** Hassan's image descriptions (alt text), verbatim. */
+export const ALTS: Record<string, Record<Lang, string>> = {
+  "ua-asphalt-key-visual": { ar: "تصميم إعلاني للاعب كرة سلة في ملعب شعبي بالقاهرة بعنوان ع الأسفلت لحملة Under Armour", en: "Advertising key visual of a street basketball player in Cairo titled \"On the Asphalt\" for Under Armour" },
+  "ua-rhythm-key-visual": { ar: "تصميم إعلاني لعدّاء ليلي تحت كباري القاهرة بعنوان إيقاع لحملة Under Armour", en: "Advertising key visual of a night runner beneath Cairo bridges titled \"Rhythm\" for Under Armour" },
+  "ua-highway-billboards": { ar: "موك أبس لإعلانات الطرق الليلية (OOH Billboards) لحملة Under Armour في شوارع القاهرة", en: "Nighttime out-of-home (OOH) billboard mockups displaying the Under Armour Cairo Urban Attack campaign" },
+  "ua-overpass-billboard": { ar: "موك أبس لإعلانات الطرق الليلية (OOH Billboards) لحملة Under Armour في شوارع القاهرة", en: "Nighttime out-of-home (OOH) billboard mockups displaying the Under Armour Cairo Urban Attack campaign" },
+  "ua-street-lightbox": { ar: "موك أبس لإعلانات الطرق الليلية (OOH Billboards) لحملة Under Armour في شوارع القاهرة", en: "Nighttime out-of-home (OOH) billboard mockups displaying the Under Armour Cairo Urban Attack campaign" },
+  "roots-wall-mockup": { ar: "عرض بوسترات Roots of Egypt داخل إطارات معرض فني وعلى شاشات الهواتف الذكية", en: "Roots of Egypt poster trilogy displayed in gallery frames and mobile social media mockups" },
+  "roots-instagram-mockup": { ar: "عرض بوسترات Roots of Egypt داخل إطارات معرض فني وعلى شاشات الهواتف الذكية", en: "Roots of Egypt poster trilogy displayed in gallery frames and mobile social media mockups" },
+  "roots-music-poster": { ar: "بوستر تراثي لآلة الربابة المصرية بعنوان A Heritage That Resonates ضمن سلسلة Roots of Egypt", en: "Editorial poster featuring a traditional Egyptian Rababa titled \"A Heritage That Resonates\" from Roots of Egypt series" },
+  "roots-pottery-poster": { ar: "بوستر يعرض الفخار المصري اليدوي بعنوان Shaped By Hands ضمن سلسلة Roots of Egypt", en: "Editorial poster showcasing handcrafted Egyptian pottery titled \"Shaped By Hands\" from Roots of Egypt series" },
+  "roots-lantern-poster": { ar: "بوستر يعرض فانوس نحاسي وعمارة القاهرة التاريخية بعنوان Carved In Light ضمن سلسلة Roots of Egypt", en: "Editorial poster featuring an ornate brass lantern and historic Cairo architecture titled \"Carved In Light\"" },
+  "roots-identity-palette": { ar: "نظام الهوية البصرية، باليتة الألوان الدافئة، والخطوط المستخدمة في مشروع Roots of Egypt", en: "Brand identity system, earthy color palette, and typography guidelines for Roots of Egypt" },
+  "roots-campaign-cover": { ar: "سلايد الغلاف الرئيسي لحملة Roots of Egypt البصرية التي تحتفي بالموسيقى والحرف والعمارة المصرية", en: "Main title cover slide for Roots of Egypt visual heritage campaign celebrating music, craft, and architecture" },
+  "roots-concept-mark": { ar: "سلايد يشرح فكرة مشروع Roots of Egypt مع الشعار الهندسي المستوحى من زهرة اللوتس والعمارة المصرية", en: "Concept overview slide for Roots of Egypt showcasing the geometric lotus-inspired brand mark" },
+  "absence-chair-poster": { ar: "بوستر مفاهيمي لغرفة مصرية قديمة بها كرسي خالٍ يلقي ظل شخص غائب بعنوان بعض الغياب له شكل", en: "Conceptual poster of a vintage Egyptian room with an empty chair casting a human shadow titled \"Some Absence Has a Shape\"" },
+  "absence-door-poster": { ar: "بوستر لباب خشبي مفتوح يتسلل منه الضوء مع ظل شخص يغادر بعنوان بعض الغياب له شكل", en: "Conceptual poster of an open wooden door with golden light and a departing shadow titled \"Some Absence Has a Shape\"" },
+  "absence-tea-poster": { ar: "بوستر لطاولة خشبية عليها كوب شاي غير مكتمل وكرسي فارغ في إضاءة دافئة بعنوان بعض الغياب له شكل", en: "Conceptual poster of a rustic table with a half-finished glass of tea and an empty chair titled \"Some Absence Has a Shape\"" },
+  "absence-threshold-detail": { ar: "لقطات مقربة لتفاصيل دمج التايبوجرافي مع أشعة الضوء والظلال في سلسلة بعض الغياب له شكل", en: "Close-up detail shots showing light-blended Arabic typography, shadows, and textures from \"Some Absence Has a Shape\"" },
+  "absence-tea-detail": { ar: "لقطات مقربة لتفاصيل دمج التايبوجرافي مع أشعة الضوء والظلال في سلسلة بعض الغياب له شكل", en: "Close-up detail shots showing light-blended Arabic typography, shadows, and textures from \"Some Absence Has a Shape\"" },
+  "absence-title-detail": { ar: "لقطات مقربة لتفاصيل دمج التايبوجرافي مع أشعة الضوء والظلال في سلسلة بعض الغياب له شكل", en: "Close-up detail shots showing light-blended Arabic typography, shadows, and textures from \"Some Absence Has a Shape\"" },
+};
+
+export const altFor = (image: string, lang: Lang) => ALTS[image]?.[lang] ?? "";
