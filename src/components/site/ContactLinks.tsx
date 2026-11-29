@@ -5,6 +5,8 @@ export function ContactLinks({ lang, className }: { lang: Lang; className?: stri
   const t = UI[lang];
   const items = [
     { href: LINKS.whatsapp, label: t.whatsapp, primary: true },
+    { href: LINKS.email, label: t.email, primary: true, self: true },
+    { href: LINKS.cv, label: t.downloadCv, download: true },
     { href: LINKS.behance, label: t.behance, primary: true },
     { href: LINKS.instagram, label: t.instagram },
     { href: LINKS.linkedin, label: t.linkedin },
@@ -15,8 +17,11 @@ export function ContactLinks({ lang, className }: { lang: Lang; className?: stri
         <li key={it.href}>
           <a
             href={it.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...("self" in it || "download" in it
+              ? "download" in it
+                ? { download: "Hassan-Bdour-CV.pdf" }
+                : {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
             className={cn(
               "inline-flex min-h-12 items-center rounded-full border px-6 text-base font-medium transition-colors",
               it.primary

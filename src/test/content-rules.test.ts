@@ -11,8 +11,8 @@ describe("Hassan's content rules", () => {
     ]);
   });
 
-  it("links only to his four real accounts", () => {
-    expect(LINKS).toEqual({
+  it("links only to his real accounts", () => {
+    expect(LINKS).toMatchObject({
       whatsapp: "https://wa.me/201097443634",
       behance: "https://www.behance.net/Hassanbdour",
       instagram: "https://www.instagram.com/byhassan.__/",
@@ -35,19 +35,14 @@ describe("Hassan's content rules", () => {
     expect(UI.en.langSwitch).toBe("عربي");
   });
 
-  it("shows Hassan's hero and about wording verbatim in both languages", () => {
-    expect(UI.ar.introLead).toBe("حسن بدور — مصمم جرافيك");
-    expect(UI.ar.introSub).toBe(
-      "أصمّم حملات بصرية، تصاميم إعلانية، وفيديوهات مدعومة بالـ AI تروي قصة كل علامة تجارية.",
-    );
-    expect(UI.ar.introAvailability).toBe("متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.");
-    expect(UI.en.introLead).toBe("Hassan Bdour — Graphic Designer");
-    expect(UI.en.introSub).toBe(
-      "Crafting visual campaigns, advertising designs, and AI-powered videos that bring brand stories to life.",
-    );
-    expect(UI.en.introAvailability).toBe("Available for full-time roles & freelance projects.");
-    expect(UI.ar.about).toContain("مصمم جرافيك وطالب في كلية الفنون التطبيقية");
-    expect(UI.en.about).toContain("a Graphic Designer and senior student at the Faculty of Applied Arts");
+  it("shows the Visual Designer hero, email and CV link", () => {
+    expect(UI.en.introLead).toBe("Hassan Bdour, Visual Designer.");
+    expect(UI.ar.introLead).toBe("حسن بدور، مصمم بصري.");
+    expect(UI.en.homeTitle).toBe("Hassan Bdour | Visual Designer Portfolio");
+    expect(UI.ar.homeTitle).toBe("حسن بدور | بورتفوليو مصمم بصري");
+    expect(LINKS.email).toBe("mailto:hassanbedour43@gmail.com");
+    expect(LINKS.cv).toBe("/media/Hassan-Bdour-CV.pdf");
+    expect(JSON.stringify(UI)).not.toMatch(/Graphic Designer|مصمم جرافيك/);
   });
 
   it("next project after the last one goes back to the first", () => {

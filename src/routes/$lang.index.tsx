@@ -4,7 +4,7 @@ import { Arrow } from "@/components/site/Arrow";
 import { ContactSection } from "@/components/site/ContactLinks";
 import { Picture, ratioOf } from "@/components/site/Picture";
 import { pageMeta } from "@/content/meta";
-import { PROJECTS, UI, altFor, isLang, type Lang } from "@/content/site";
+import { LINKS, PROJECTS, UI, altFor, isLang, type Lang } from "@/content/site";
 
 export const Route = createFileRoute("/$lang/")({
   head: ({ params }) => {
@@ -29,6 +29,29 @@ function Home() {
           {t.introSub}
         </p>
         <p className="mt-6 text-lg text-primary md:text-xl">{t.introAvailability}</p>
+      </section>
+
+      <section className="border-t border-border py-12 md:py-16">
+        <div className="site-container">
+          <h2 className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
+            {t.reelHeading}
+          </h2>
+          <figure className="mt-8 md:mt-10">
+            <div className="relative aspect-video w-full overflow-hidden bg-card">
+              <iframe
+                src={LINKS.reel}
+                title={t.reelHeading}
+                loading="lazy"
+                allow="encrypted-media; fullscreen"
+                allowFullScreen
+                className="absolute inset-0 size-full border-0"
+              />
+            </div>
+            <figcaption className="mt-4 text-sm text-muted-foreground md:text-base">
+              {t.reelCaption}
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="work" className="scroll-mt-24 border-t border-border pt-12 md:pt-16">
@@ -70,10 +93,10 @@ function Home() {
                         portrait ? "md:col-span-6 lg:col-span-7" : "md:col-span-4"
                       }
                     >
-                      <h3 className="font-display text-3xl font-semibold md:text-4xl lg:text-5xl">
-                        {p.title[lang]}
+                      <h3 className="font-display text-3xl font-semibold leading-[1.2] text-balance break-words md:text-4xl lg:text-5xl">
+                        <bdi>{p.title[lang]}</bdi>
                       </h3>
-                      <p className="mt-3 text-sm text-muted-foreground md:text-base">
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
                         {p.type[lang]}
                       </p>
                       <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
@@ -91,7 +114,14 @@ function Home() {
         </div>
       </section>
 
-      <div className="mt-24 md:mt-40">
+      <section id="about" className="mt-24 scroll-mt-24 border-t border-border pt-12 md:mt-40 md:pt-16">
+        <div className="site-container grid gap-6 md:grid-cols-12 md:gap-12">
+          <h2 className="font-display text-3xl font-semibold md:col-span-4 md:text-5xl">{t.navAbout}</h2>
+          <p className="max-w-3xl text-lg leading-[1.8] md:col-span-8 md:text-xl">{t.aboutShort}</p>
+        </div>
+      </section>
+
+      <div className="mt-24 md:mt-32">
         <ContactSection lang={lang} />
       </div>
     </>

@@ -33,9 +33,9 @@ function ProjectPage() {
   return (
     <>
       <section className="site-container pb-14 pt-16 md:pb-20 md:pt-28">
-        <p className="text-sm text-muted-foreground md:text-base">{p.type[lang]}</p>
-        <h1 className="font-display mt-4 text-5xl font-semibold leading-[1.1] md:text-7xl lg:text-8xl">
-          {p.title[lang]}
+        <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{p.type[lang]}</p>
+        <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.2] text-balance break-words sm:text-5xl md:text-7xl md:leading-[1.15] lg:text-8xl">
+          <bdi>{p.title[lang]}</bdi>
         </h1>
         <div className="mt-12 grid gap-8 md:grid-cols-12 md:gap-12">
           <p className="text-xl leading-relaxed md:col-span-7 md:text-2xl">{p.question[lang]}</p>

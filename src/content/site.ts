@@ -8,10 +8,19 @@ export const LINKS = {
   behance: "https://www.behance.net/Hassanbdour",
   instagram: "https://www.instagram.com/byhassan.__/",
   linkedin: "https://www.linkedin.com/in/hassan-bdour-9097a2344/",
+  email: "mailto:hassanbedour43@gmail.com",
+  cv: "/media/Hassan-Bdour-CV.pdf",
+  reel: "https://drive.google.com/file/d/14yd4MwkLEisn8D-eb267ssp7sFEDPlCi/preview",
 } as const;
 
 export const UI = {
   ar: {
+    email: "hassanbedour43@gmail.com",
+    downloadCv: "تحميل السيرة الذاتية",
+    reelHeading: "ريل الموشن جرافيك",
+    reelCaption: "مختارات من شغل الموشن جرافيك.",
+    aboutShort:
+      "مصمم بصري بخلّص بكالوريوس الفنون التطبيقية في جامعة بنها سنة 2027. بصمّم أفكار حملات وبوسترات، وبعمل موشن جرافيك، وبنتج فيديوهات بأدوات الـ AI.",
     name: "حسن بدور",
     navWork: "الأعمال",
     navAbout: "عني",
@@ -20,9 +29,9 @@ export const UI = {
     behance: "شوف شغلي على Behance",
     instagram: "انستجرام",
     linkedin: "LinkedIn",
-    introLead: "حسن بدور — مصمم جرافيك",
+    introLead: "حسن بدور، مصمم بصري.",
     introSub:
-      "أصمّم حملات بصرية، تصاميم إعلانية، وفيديوهات مدعومة بالـ AI تروي قصة كل علامة تجارية.",
+      "بصمّم حملات وبوسترات وموشن جرافيك، وبعمل فيديوهات بالـ AI.",
     introAvailability: "متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.",
     workHeading: "المشاريع",
     contactHeading: "تواصل معايا",
@@ -32,19 +41,25 @@ export const UI = {
       "مشروع افتراضي لأغراض البورتفوليو فقط. غير تابع لشركة Under Armour ولا مكلّف منها ولا معتمد منها. اسم Under Armour وشعارها علامات تجارية لأصحابها.",
     nextProject: "المشروع التالي",
     about:
-      "أنا حسن بدور، مصمم جرافيك وطالب في كلية الفنون التطبيقية (قسم الميديا آرتس والإعلان)، هتخرج آخر 2027. درست أساسيات التصميم: نظرية الألوان، التايبوجرافي، التكوين، وأسس التصميم، وبوجّه بيها قراراتي البصرية. بتعلم من 2019 وبشتغل بجدية من 2024. بعمل حملات بصرية، تصاميم إعلانية، وفيديوهات باستخدام أدوات الـAI، وبوجّه الأدوات دي بأسس التصميم وأعالج نتيجتها في Adobe. متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.",
+      "أنا حسن بدور، مصمم بصري وطالب في كلية الفنون التطبيقية (قسم الميديا آرتس والإعلان)، هتخرج آخر 2027. درست أساسيات التصميم: نظرية الألوان، التايبوجرافي، التكوين، وأسس التصميم، وبوجّه بيها قراراتي البصرية. بتعلم من 2019 وبشتغل بجدية من 2024. بعمل حملات بصرية، تصاميم إعلانية، وفيديوهات باستخدام أدوات الـAI، وبوجّه الأدوات دي بأسس التصميم وأعالج نتيجتها في Adobe. متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.",
     soundOn: "تشغيل الصوت",
     soundOff: "كتم الصوت",
     notFound: "الصفحة مش موجودة",
     backHome: "رجوع للرئيسية",
-    homeTitle: "حسن بدور | بورتفوليو جرافيك ديزاين",
+    homeTitle: "حسن بدور | بورتفوليو مصمم بصري",
     homeDescription:
-      "حملات بصرية بتحوّل الثقافة المصرية للغة بصرية معاصرة. 3 مشاريع: Cairo Urban Attack وRoots of Egypt وبعض الغياب له شكل.",
+      "حسن بدور، مصمم بصري. حملات وبوسترات وموشن جرافيك وفيديوهات بالـ AI. متاح لوظيفة بدوام كامل أو لمشاريع فريلانس.",
     aboutTitle: "عني | حسن بدور",
     aboutDescription:
-      "حسن بدور — مصمم جرافيك متخصّص في الحملات البصرية، التصاميم الإعلانية، وإنتاج الفيديوهات المدعومة بالـ AI. متاح للعمل بدوام كامل أو فريلانس.",
+      "حسن بدور — مصمم بصري متخصّص في الحملات البصرية، التصاميم الإعلانية، وإنتاج الفيديوهات المدعومة بالـ AI. متاح للعمل بدوام كامل أو فريلانس.",
   },
   en: {
+    email: "hassanbedour43@gmail.com",
+    downloadCv: "Download CV",
+    reelHeading: "Motion Reel",
+    reelCaption: "Motion graphics selection.",
+    aboutShort:
+      "Visual designer finishing a Bachelor of Applied Arts at Benha University in 2027. I design campaign concepts and posters, make motion graphics, and produce videos with AI tools.",
     name: "Hassan Bdour",
     navWork: "Work",
     navAbout: "About",
@@ -53,10 +68,10 @@ export const UI = {
     behance: "View my work on Behance",
     instagram: "Instagram",
     linkedin: "LinkedIn",
-    introLead: "Hassan Bdour — Graphic Designer",
+    introLead: "Hassan Bdour, Visual Designer.",
     introSub:
-      "Crafting visual campaigns, advertising designs, and AI-powered videos that bring brand stories to life.",
-    introAvailability: "Available for full-time roles & freelance projects.",
+      "I design campaigns and posters, motion graphics, and AI-produced videos.",
+    introAvailability: "Available for full-time roles and freelance projects.",
     workHeading: "Selected work",
     contactHeading: "Get in touch",
     execution:
@@ -65,17 +80,17 @@ export const UI = {
       "A speculative concept created for portfolio purposes only. Not affiliated with, commissioned by, or endorsed by Under Armour. Under Armour and its logo are trademarks of their respective owners.",
     nextProject: "Next project",
     about:
-      "I’m Hassan Bdour, a Graphic Designer and senior student at the Faculty of Applied Arts (Media Arts & Advertising Department), graduating in late 2027. Grounded in design fundamentals—color theory, typography, composition, and visual hierarchy—I’ve been learning since 2019 and working professionally since 2024. I create visual campaigns, advertising designs, and AI-generated videos, directing AI tools with core design principles and refining the final output in Adobe Creative Suite. Available for full-time roles or freelance projects.",
+      "I’m Hassan Bdour, a Visual Designer and senior student at the Faculty of Applied Arts (Media Arts & Advertising Department), graduating in late 2027. Grounded in design fundamentals—color theory, typography, composition, and visual hierarchy—I’ve been learning since 2019 and working professionally since 2024. I create visual campaigns, advertising designs, and AI-generated videos, directing AI tools with core design principles and refining the final output in Adobe Creative Suite. Available for full-time roles or freelance projects.",
     soundOn: "Unmute",
     soundOff: "Mute",
     notFound: "Page not found",
     backHome: "Back to home",
-    homeTitle: "Hassan Bdour | Graphic Design Portfolio",
+    homeTitle: "Hassan Bdour | Visual Designer Portfolio",
     homeDescription:
-      "Visual campaigns translating Egyptian culture into a contemporary visual language. Three projects: Cairo Urban Attack, Roots of Egypt and Some Absence Has a Shape.",
+      "Hassan Bdour, Visual Designer. Campaign concepts, posters, motion graphics and AI-produced videos. Available for full-time roles and freelance projects.",
     aboutTitle: "About | Hassan Bdour",
     aboutDescription:
-      "Hassan Bdour — Graphic Designer creating visual campaigns, advertising designs, and AI-powered videos refined in Adobe. Available for full-time & freelance roles.",
+      "Hassan Bdour — Visual Designer creating visual campaigns, advertising designs, and AI-powered videos refined in Adobe. Available for full-time & freelance roles.",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
