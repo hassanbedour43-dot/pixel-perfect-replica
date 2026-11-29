@@ -14,6 +14,7 @@ import { Route as LangRouteImport } from './routes/$lang'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
 import { Route as LangProjectRouteImport } from './routes/$lang.$project'
 import { Route as LangAboutRouteImport } from './routes/$lang.about'
+import { Route as LangStopsTheScrollRouteImport } from './routes/$lang.stops-the-scroll'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,18 +41,25 @@ const LangAboutRoute = LangAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => LangRoute,
 } as any)
+const LangStopsTheScrollRoute = LangStopsTheScrollRouteImport.update({
+  id: '/stops-the-scroll',
+  path: '/stops-the-scroll',
+  getParentRoute: () => LangRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
   '/$lang/$project': typeof LangProjectRoute
   '/$lang/about': typeof LangAboutRoute
+  '/$lang/stops-the-scroll': typeof LangStopsTheScrollRoute
   '/$lang/': typeof LangIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$lang/$project': typeof LangProjectRoute
   '/$lang/about': typeof LangAboutRoute
+  '/$lang/stops-the-scroll': typeof LangStopsTheScrollRoute
   '/$lang': typeof LangIndexRoute
 }
 export interface FileRoutesById {
@@ -60,15 +68,33 @@ export interface FileRoutesById {
   '/$lang': typeof LangRouteWithChildren
   '/$lang/$project': typeof LangProjectRoute
   '/$lang/about': typeof LangAboutRoute
+  '/$lang/stops-the-scroll': typeof LangStopsTheScrollRoute
   '/$lang/': typeof LangIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$lang' | '/$lang/$project' | '/$lang/about' | '/$lang/'
+  fullPaths:
+    | '/'
+    | '/$lang'
+    | '/$lang/$project'
+    | '/$lang/about'
+    | '/$lang/stops-the-scroll'
+    | '/$lang/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$lang/$project' | '/$lang/about' | '/$lang'
+  to:
+    | '/'
+    | '/$lang/$project'
+    | '/$lang/about'
+    | '/$lang/stops-the-scroll'
+    | '/$lang'
   id:
-    '__root__' | '/' | '/$lang' | '/$lang/$project' | '/$lang/about' | '/$lang/'
+    | '__root__'
+    | '/'
+    | '/$lang'
+    | '/$lang/$project'
+    | '/$lang/about'
+    | '/$lang/stops-the-scroll'
+    | '/$lang/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -113,18 +139,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangAboutRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/stops-the-scroll': {
+      id: '/$lang/stops-the-scroll'
+      path: '/stops-the-scroll'
+      fullPath: '/$lang/stops-the-scroll'
+      preLoaderRoute: typeof LangStopsTheScrollRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
 interface LangRouteChildren {
   LangProjectRoute: typeof LangProjectRoute
   LangAboutRoute: typeof LangAboutRoute
+  LangStopsTheScrollRoute: typeof LangStopsTheScrollRoute
   LangIndexRoute: typeof LangIndexRoute
 }
 
 const LangRouteChildren: LangRouteChildren = {
   LangProjectRoute: LangProjectRoute,
   LangAboutRoute: LangAboutRoute,
+  LangStopsTheScrollRoute: LangStopsTheScrollRoute,
   LangIndexRoute: LangIndexRoute,
 }
 

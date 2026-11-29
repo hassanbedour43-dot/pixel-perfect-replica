@@ -17,13 +17,14 @@ describe("App routing", () => {
   for (const lang of ["ar", "en"]) {
     pages.push([`/${lang}`, "/$lang/"]);
     pages.push([`/${lang}/about`, "/$lang/about"]);
+    pages.push([`/${lang}/stops-the-scroll`, "/$lang/stops-the-scroll"]);
     for (const slug of ["cairo-urban-attack", "roots-of-egypt", "some-absence"]) {
       pages.push([`/${lang}/${slug}`, "/$lang/$project"]);
     }
   }
 
-  it("has exactly the 10 agreed addresses", () => {
-    expect(pages).toHaveLength(10);
+  it("has exactly the 12 agreed addresses", () => {
+    expect(pages).toHaveLength(12);
   });
 
   it.each(pages)("%s opens its page", (path, routeId) => {

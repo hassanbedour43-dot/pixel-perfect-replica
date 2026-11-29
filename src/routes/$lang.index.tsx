@@ -4,7 +4,7 @@ import { Arrow } from "@/components/site/Arrow";
 import { ContactSection } from "@/components/site/ContactLinks";
 import { Picture, ratioOf } from "@/components/site/Picture";
 import { pageMeta } from "@/content/meta";
-import { LINKS, PROJECTS, UI, altFor, isLang, type Lang } from "@/content/site";
+import { PROJECTS, REEL, UI, altFor, isLang, type Lang } from "@/content/site";
 
 export const Route = createFileRoute("/$lang/")({
   head: ({ params }) => {
@@ -36,21 +36,35 @@ function Home() {
           <h2 className="text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
             {t.reelHeading}
           </h2>
-          <figure className="mt-8 md:mt-10">
-            <div className="relative aspect-video w-full overflow-hidden bg-card">
-              <iframe
-                src={LINKS.reel}
-                title={t.reelHeading}
-                loading="lazy"
-                allow="encrypted-media; fullscreen"
-                allowFullScreen
-                className="absolute inset-0 size-full border-0"
-              />
+          <Link
+            to="/$lang/stops-the-scroll"
+            params={{ lang }}
+            className="group mt-12 grid items-end gap-8 md:mt-16 md:grid-cols-12 md:gap-12"
+          >
+            <div className="md:col-span-8">
+              <div className="aspect-video overflow-hidden bg-card">
+                <img
+                  src={REEL.poster}
+                  alt=""
+                  width={1920}
+                  height={1080}
+                  loading="lazy"
+                  className="block size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+                />
+              </div>
             </div>
-            <figcaption className="mt-4 text-sm text-muted-foreground md:text-base">
-              {t.reelCaption}
-            </figcaption>
-          </figure>
+            <div className="md:col-span-4">
+              <h3 className="font-display text-3xl font-semibold leading-[1.2] text-balance break-words md:text-4xl lg:text-5xl">
+                <bdi>{REEL.title[lang]}</bdi>
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                <bdi>{REEL.meta.join(" · ")}</bdi>
+              </p>
+              <span className="mt-8 inline-flex size-12 items-center justify-center rounded-full border border-border text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                <Arrow />
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 

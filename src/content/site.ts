@@ -167,6 +167,19 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** Motion reel project (own page at /{lang}/stops-the-scroll). */
+export const REEL = {
+  slug: "stops-the-scroll",
+  title: { ar: "يوقف التمرير", en: "Stops the Scroll" },
+  meta: ["Motion Graphics", "Concept, Design & Animation", "After Effects"],
+  description: {
+    ar: "ريل موشن جرافيك بيقدّم شغلي كمصمم بصري. بيبدأ بفكرة بسيطة: التصميم الجيد بيلفت العين، والتصميم العظيم بيوقّف التمرير. وبيدعمها بحركة تايبوجرافي سريعة وكروت بيانات متحركة وشعاري. اتعمل على خلفية داكنة بشبكة نقطية ولون أخضر ليموني حاد، وبيمشي من الفكرة الافتتاحية للهوية والموشن وبينتهي بدعوة واضحة للتواصل.",
+    en: "A motion graphics reel that introduces my work as a visual designer. It opens with a simple idea: good design catches the eye, great design stops the scroll. It backs that up with fast kinetic typography, animated data cards and my logo. Built on a dark grid with a sharp lime accent, it moves from the hook to identity and motion, and ends on a clear call to action.",
+  },
+  video: "/media/stops-the-scroll.mp4",
+  poster: "/media/stops-the-scroll-poster.webp",
+} as const;
+
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 
 export const nextProject = (slug: string): Project => {
